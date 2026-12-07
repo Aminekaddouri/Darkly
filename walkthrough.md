@@ -353,18 +353,21 @@ A brief summary:
 ## Exploit Chain Summary
 
 [Guest] ──IDOR──────────────────────────────────► wil's private note → FLAG 1
+
 │
 └──► email addresses exposed
 │
 ▼
+
 MD5(email) = reset token ──────────► account takeover → FLAG 2
 │
 ▼
+
 Authenticated session (jdoe/benjamin)
 │
 ┌──────────┼──────────────────────────────────────────┐
-│ │ │
-▼ ▼ ▼
+│          │                                          │
+▼          ▼                                          ▼
 File Upload PATCH /api/profile /api/grades
 (any type) role=cadet→staff→god (no authz)
 → FLAG 3 → FLAG 4 → FLAG 7
