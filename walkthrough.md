@@ -167,7 +167,7 @@ curl -s -b /tmp/benjamin_cookies.txt http://localhost:4942/staff/dashboard \
 
 The complete privilege escalation chain:
 
-visitor → student → cadet → staff → god (admin)
+visitor → student → cadet
 
 Each transition requires a single unauthenticated PATCH request. Total time
 from student to god: under five seconds.
