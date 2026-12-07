@@ -352,49 +352,37 @@ A brief summary:
 
 ## Exploit Chain Summary
 
-[Guest] ──IDOR──────────────────────────────────► wil's private note → FLAG 1
-
-│
-└──► email addresses exposed
-│
-▼
-
-MD5(email) = reset token ──────────► account takeover → FLAG 2
-│
-▼
-
-Authenticated session (jdoe/benjamin)
-│
-┌──────────┼──────────────────────────────────────────┐
-│          │                                          │
-▼          ▼                                          ▼
-File Upload PATCH /api/profile /api/grades
-(any type) role=cadet→staff→god (no authz)
-→ FLAG 3 → FLAG 4 → FLAG 7
-│
-▼
-Authenticated (god role)
-│
-▼
-XXE → /internal/config ─────────────► credentials + FLAG 5
-│
-┌───────┴───────┐
-▼ ▼
-JWT secret PB Admin creds
-│ │
-▼ ▼
-Forge any token PocketBase /_/
-(VULN_09) internal_audit → FLAG 6
-│
-┌──────────┤
-▼ ▼
-Forum XSS Path Traversal
-bot cookie private_notes.txt
-→ FLAG 8 → FLAG 9
-│
-▼
-CSRF → FLAG 10
-
+[Guest]
+  │
+  ├── IDOR ──────────────────────────────────► wil's private note (FLAG 1)
+  │
+  └── Email addresses exposed
+        │
+        ▼
+  MD5(email) = reset token ──────────────────► Account takeover (FLAG 2)
+        │
+        ▼
+  Authenticated session (jdoe / benjamin)
+        │
+        ├── File Upload (any type) ──────────► FLAG 3
+        ├── PATCH /api/profile (no authz) ───► FLAG 4
+        └── /api/grades (role escalation: cadet ─► staff ─► god) ─► FLAG 7
+              │
+              ▼
+        Authenticated (god role)
+              │
+              ▼
+        XXE ─► /internal/config ─────────────► Credentials + FLAG 5
+              │
+              ├── JWT secret ────────────────► Forge any token (VULN_09)
+              │                                    │
+              │                                    ├── Forum XSS ─► bot cookie ─► FLAG 8
+              │                                    └── Path Traversal ─► private_notes.txt ─► FLAG 9
+              │                                          │
+              │                                          ▼
+              │                                    CSRF ─► FLAG 10
+              │
+              └── PB Admin creds ────────────► PocketBase /_/ ─► internal_audit ─► FLAG 6
 
 ---
 
