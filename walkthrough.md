@@ -352,27 +352,89 @@ A brief summary:
 
 ## Exploit Chain Summary
 
-flowchart TD
-    Guest["[Guest]"] -->|IDOR| Flag1["wil's private note (FLAG 1)"]
-    Guest -->|Emails exposed| MD5["MD5(email) = reset token"]
-    MD5 -->|Account takeover| Flag2["FLAG 2"]
-    Flag2 --> Auth["Authenticated session (jdoe / benjamin)"]
+[Guest] ──IDOR──────────────────────────────────► wil's private note → FLAG 1
 
-    Auth -->|File upload any type| Flag3["FLAG 3"]
-    Auth -->|PATCH /api/profile no authz| Flag4["FLAG 4"]
-    Auth -->|cadet -> staff -> god| Flag7["/api/grades (FLAG 7)"]
 
-    Flag7 --> God["Authenticated (god role)"]
-    God -->|XXE -> /internal/config| Flag5["Credentials + FLAG 5"]
 
-    Flag5 --> JWTSecret["JWT secret"]
-    Flag5 --> PBAdmin["PB Admin creds"]
+│
 
-    PBAdmin --> PB["PocketBase /_/ -> internal_audit (FLAG 6)"]
-    JWTSecret --> Forge["Forge any token (VULN_09)"]
-    Forge --> XSS["Forum XSS -> bot cookie (FLAG 8)"]
-    Forge --> Traversal["Path Traversal -> private_notes.txt (FLAG 9)"]
-    Traversal --> CSRF["CSRF (FLAG 10)"]
+└──► email addresses exposed
+
+│
+
+▼
+
+
+
+MD5(email) = reset token ──────────► account takeover → FLAG 2
+
+│
+
+▼
+
+
+
+Authenticated session (jdoe/benjamin)
+
+│
+
+┌──────────┼──────────────────────────────────────────┐
+
+│ │ │
+
+▼ ▼ ▼
+
+File Upload PATCH /api/profile /api/grades
+
+(any type) role=cadet→staff→god (no authz)
+
+→ FLAG 3 → FLAG 4 → FLAG 7
+
+│
+
+▼
+
+Authenticated (god role)
+
+│
+
+▼
+
+XXE → /internal/config ─────────────► credentials + FLAG 5
+
+│
+
+┌───────┴───────┐
+
+▼ ▼
+
+JWT secret PB Admin creds
+
+│ │
+
+▼ ▼
+
+Forge any token PocketBase /_/
+
+(VULN_09) internal_audit → FLAG 6
+
+│
+
+┌──────────┤
+
+▼ ▼
+
+Forum XSS Path Traversal
+
+bot cookie private_notes.txt
+
+→ FLAG 8 → FLAG 9
+
+│
+
+▼
+
+CSRF → FLAG 10
 
 ---
 
