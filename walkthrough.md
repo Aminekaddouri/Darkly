@@ -3,7 +3,7 @@
 **Target:** http://localhost:4942  
 **Backend:** http://localhost:8090 (PocketBase)  
 **Stack:** FastAPI 0.104 / Python 3.11 / PocketBase 0.22.4 / uvicorn 0.24.0  
-**Auditor:** AmineKaddouri — 42 School
+**Auditor:** AmineKaddouri — 42 School 
 **Date:** September–October 2026
 
 ---
